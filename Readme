@@ -1,0 +1,71 @@
+# CustomerPulse
+
+Customer Onboarding and Account Health Tracker for SaaS teams
+
+> **Status:** In Progress
+
+## Why this project
+
+Customer Success teams need to see which accounts are onboarding on time and which are quietly drifting away. CustomerPulse turns raw usage events and a checklist into a simple health view.
+
+## Features (roadmap)
+
+- [ ] Customer and onboarding checklist management
+- [ ] Usage event ingestion API
+- [ ] Health score (green / amber / red) with daily recompute
+- [ ] Alerts for at-risk accounts
+- [ ] One-click quarterly review report
+- [ ] Docker setup and CI pipeline
+
+## Tech stack
+
+Python, Flask, SQLAlchemy, Alembic, PostgreSQL, APScheduler, Jinja2, Chart.js, Docker, GitHub Actions, pytest
+
+## Architecture
+
+Full design (diagram, data model, API, milestones): [`docs/architecture.pdf`](docs/architecture.pdf)
+
+Layered Flask app: blueprints (HTTP) -> services (scoring, alerts, reports) -> PostgreSQL, with an APScheduler job for the daily health run.
+
+## Getting started
+
+Setup commands will be added as the first milestone lands. Planned flow:
+
+```bash
+git clone <your-repo-url>
+cd customerpulse
+cp .env.example .env
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+flask db upgrade
+flask run
+```
+
+## Project structure
+
+```
+customerpulse/
+  app/
+    __init__.py
+    config.py
+    models/            # SQLAlchemy models
+    blueprints/        # auth, customers, onboarding, usage, dashboard, reports
+    services/          # health_scoring.py, alerts.py, report_builder.py
+    templates/         # Jinja2 pages
+    static/            # css, js (Chart.js)
+  scheduler/           # APScheduler jobs (daily health run)
+  migrations/          # Alembic
+  tests/
+  docs/
+    architecture.pdf
+  .github/workflows/ci.yml
+  docker-compose.yml
+  Dockerfile
+  requirements.txt
+  .env.example
+  README.md
+```
+
+## Author
+
+G Bharanidar
